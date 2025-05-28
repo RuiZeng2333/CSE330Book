@@ -1,0 +1,53 @@
+1. System Architecture
++---------------------+
+|    User Interface   |
+|    (JavaFX App)     |
++----------+----------+
+           |
+           v
++---------------------+
+|  Application Logic  |
+| - PasswordEvaluator |
+| - UserNameRecognizer|
++----------+----------+
+           |
+           v
++---------------------+
+|    Data Layer (Optional)   |
+| - Log Files or Database    |
++---------------------+
+
+2. Class Diagrams
+ PasswordEvaluator
+
+ | - passwordErrorMessage: String
+| - passwordInput: String
+| - passwordIndexofError: int
+| - foundUpperCase: boolean
+| - foundLowerCase: boolean
+| - foundNumericDigit: boolean
+| - foundSpecialChar: boolean
+| - foundLongEnough: boolean
+| - foundShortEnough: boolean
++-----------------------+
+| + evaluatePassword(input: String): String
+| - displayInputState(): void
+
+3. UserNameRecognizer2 Class
+ UserNameRecognizer2    
++---------------------------+
+| - userNameRecognizerErrorMessage: String
+| - userNameRecognizerInput: String
+| - userNameRecognizerIndexofError: int
+| - state: int
+| - nextState: int
+| - finalState: boolean
+| - inputLine: String
+| - currentChar: char
+| - currentCharNdx: int
+| - running: boolean
+| - userNameSize: int
++---------------------------+
+| + checkForValidUserName(input: String): String
+| - displayDebuggingInfo(): void
+| - moveToNextCharacter(): void
